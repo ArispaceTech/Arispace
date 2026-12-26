@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LumaCurve — Gamma and RGB control for Mac</title>
-  <meta name="description" content="A free gamma and RGB utility for Apple silicon Macs. Try a gamma preview, match displays and switch settings with App Rules.">
+  <title>LumaCurve - Control your Gamma</title>
+  <meta name="description" content="Adjust gamma and RGB on Apple silicon Macs. Try a gamma preview, match displays and switch settings with App Rules.">
   <meta name="theme-color" content="#0a1337">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta property="og:title" content="LumaCurve — Gamma and RGB control for Mac">
-  <meta property="og:description" content="A free gamma and RGB utility for Apple silicon Macs. Try a gamma preview, match displays and switch settings with App Rules.">
+  <meta property="og:title" content="LumaCurve - Control your Gamma">
+  <meta property="og:description" content="Adjust gamma and RGB on Apple silicon Macs. Try a gamma preview, match displays and switch settings with App Rules.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://arispacetech.github.io/Arispace/assets/lumacurve.png">
   <link rel="icon" type="image/png" href="./assets/lumacurve.png">
@@ -43,16 +43,16 @@
           </filter>
         </defs>
       </svg>
-      <img class="landscape" src="assets/alpenglow.webp" alt="" fetchpriority="high">
+      <img class="landscape" src="assets/alpenglow.svg" alt="" fetchpriority="high">
       <div class="wrap hero-grid">
         <div class="intro">
-          <h1 id="headline">Your display,<br><span>fine-tuned.</span></h1>
+          <h1 id="headline">LumaCurve<span class="visually-hidden"> - </span><span class="tagline">Control your Gamma</span></h1>
           <p>Adjust gamma and RGB on your Mac. Save a look for each display and switch settings automatically as you move between apps.</p>
           <div class="hero-links">
-            <a class="button" href="#features">Explore features <svg class="icon arrow-down" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a class="button" href="#download">Download <svg class="icon arrow-down" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
             <a class="text-link" href="support/">Get support <svg class="icon arrow-right" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
-          <div class="compat"><svg class="icon mac" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 16 1.8 19c-.2.5.1 1 .7 1h19c.6 0 .9-.5.7-1L20 16z"/></svg> Free for Apple silicon Macs <span>·</span> macOS 15.2+</div>
+          <div class="compat"><svg class="icon mac" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 16 1.8 19c-.2.5.1 1 .7 1h19c.6 0 .9-.5.7-1L20 16z"/></svg> <span>Available for Apple silicon Macs</span> <span aria-hidden="true">·</span> <span>macOS 15.2+</span></div>
         </div>
         <div class="preview" hidden>
           <div class="preview-bar">
@@ -72,7 +72,7 @@
             <button type="button" aria-pressed="false" data-gamma="1.20">Lift</button>
             <button type="button" aria-pressed="false" data-gamma="1.45">Bright</button>
           </div>
-          <p id="preview-hint">Try a preset or drag the slider to change this photo.</p>
+          <p id="preview-hint">Try a preset or drag the slider to change the scene.</p>
         </div>
       </div>
     </section>
@@ -98,30 +98,136 @@
     <section class="tour" aria-labelledby="tour-title">
       <div class="wrap">
         <h2 id="tour-title">Inside LumaCurve</h2>
-        <div class="views" role="group" aria-label="Choose an app screenshot" hidden>
-          <button type="button" aria-pressed="true" data-view="display">Display</button>
-          <button type="button" aria-pressed="false" data-view="presets">Presets</button>
-          <button type="button" aria-pressed="false" data-view="app-rules">App Rules</button>
-          <button type="button" aria-pressed="false" data-view="calibration">Calibration</button>
+        <div class="views" role="group" aria-label="Choose a LumaCurve preview" hidden>
+          <button type="button" aria-pressed="true" data-view="display" aria-controls="display">Display</button>
+          <button type="button" aria-pressed="false" data-view="presets" aria-controls="presets">Presets</button>
+          <button type="button" aria-pressed="false" data-view="app-rules" aria-controls="app-rules">App Rules</button>
+          <button type="button" aria-pressed="false" data-view="calibration" aria-controls="calibration">Calibration</button>
+          <button type="button" aria-pressed="false" data-view="menu" aria-controls="menu">Menu bar</button>
+          <button type="button" aria-pressed="false" data-view="appearance" aria-controls="appearance">Appearance</button>
         </div>
         <div class="shots" aria-live="polite">
           <figure id="display">
-            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/display.png" alt="The Display panel with a tone curve, presets, and separate gamma, red, green and blue controls."></div>
-            <figcaption>Drag the curve to change midtones, or click a value to type it in.</figcaption>
+            <div class="desktop">
+              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/display.png" alt="Display with gamma at 1.20, red at 0.76, green at 1.08 and blue at 1.32."></span>
+              <button class="enlarge" type="button" aria-label="Enlarge Display screenshot" aria-haspopup="dialog" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Fine-tune every channel</h3>
+              <p>Adjust gamma and RGB together. Compare the original landscape with the cooler midtones from these settings.</p>
+              <div class="compare" role="group" aria-label="Preview these Display settings on the landscape" hidden>
+                <button type="button" aria-pressed="false" data-levels="1 1 1 1">Before</button>
+                <button type="button" aria-pressed="true" data-levels="1.20 0.76 1.08 1.32">After</button>
+              </div>
+            </figcaption>
           </figure>
           <figure id="presets">
-            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/presets.png" alt="The Presets panel containing saved combinations of gamma and RGB values."></div>
-            <figcaption>Save a set of four values and apply it from the menu bar.</figcaption>
+            <div class="desktop">
+              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/presets.png" alt="The preset library with Evening Reading, Studio, Late Night and Cinema saved."></span>
+              <button class="enlarge" type="button" aria-label="Enlarge Presets screenshot" aria-haspopup="dialog" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Save a look for every occasion</h3>
+              <p>A preset remembers gamma and all three color values. Try two of the saved looks on the landscape.</p>
+              <div class="compare" role="group" aria-label="Preview these Presets settings on the landscape" hidden>
+                <button type="button" aria-pressed="false" data-levels="0.82 1.10 0.95 0.78">Late Night</button>
+                <button type="button" aria-pressed="true" data-levels="1.25 1.06 1 0.94">Cinema</button>
+              </div>
+            </figcaption>
           </figure>
           <figure id="app-rules">
-            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/app-rules.png" alt="The App Rules panel for the selected display."></div>
-            <figcaption>Preview a rule for a running app before saving it. Rules affect the whole selected display.</figcaption>
+            <div class="desktop">
+              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/app-rules.png" alt="App Rules with separate profiles for Safari, QuickTime Player and Photos."></span>
+              <button class="enlarge" type="button" aria-label="Enlarge App Rules screenshot" aria-haspopup="dialog" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Switch settings with your apps</h3>
+              <p>See how switching from Safari to QuickTime changes the landscape. On your Mac, each rule affects the whole selected display.</p>
+              <div class="compare" role="group" aria-label="Preview these App Rules settings on the landscape" hidden>
+                <button type="button" aria-pressed="false" data-levels="0.85 1 1 1">Safari</button>
+                <button type="button" aria-pressed="true" data-levels="1.25 1.06 1 0.94">QuickTime</button>
+              </div>
+            </figcaption>
           </figure>
           <figure id="calibration">
-            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/calibration.png" alt="The Calibration panel with reference and display matching controls."></div>
-            <figcaption>Compare displays side by side and check the original output with Before and After.</figcaption>
+            <div class="desktop">
+              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/calibration.png" alt="Calibration showing gamma and RGB alongside the reference display’s values."></span>
+              <button class="enlarge" type="button" aria-label="Enlarge Calibration screenshot" aria-haspopup="dialog" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Match two displays by eye</h3>
+              <p>Choose a reference screen, compare identical color patches and refine the second display in steps of 0.001 where supported.</p>
+            </figcaption>
+          </figure>
+          <figure id="menu">
+            <div class="desktop">
+              <span class="window menu-shot"><img loading="lazy" width="724" height="683" src="assets/menu.png" alt="The menu bar panel with display selection, presets, a Before button and four sliders."></span>
+              <button class="enlarge" type="button" aria-label="Enlarge Menu bar screenshot" aria-haspopup="dialog" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Adjust from the menu bar</h3>
+              <p>Switch displays and change gamma without leaving your work. Try the Night and Lift presets on the landscape.</p>
+              <div class="compare" role="group" aria-label="Preview these Menu bar settings on the landscape" hidden>
+                <button type="button" aria-pressed="false" data-levels="0.70 1 1 1">Night</button>
+                <button type="button" aria-pressed="true" data-levels="1.20 1 1 1">Lift</button>
+              </div>
+            </figcaption>
+          </figure>
+          <figure id="appearance">
+            <div class="desktop">
+              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/appearance.webp" alt="The Appearance panel with the Aurora background selected."></span>
+              <button class="enlarge" type="button" aria-label="Enlarge Appearance screenshot" aria-haspopup="dialog" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <h3>Choose your appearance</h3>
+              <p>Follow macOS, use Light, Dark or OLED, or pick a background like Aurora. This changes only the LumaCurve window.</p>
+            </figcaption>
           </figure>
         </div>
+        <dialog class="viewer" aria-labelledby="viewer-title">
+          <div class="viewer-head">
+            <h3 id="viewer-title"></h3>
+            <button type="button" class="close" aria-label="Close preview" autofocus>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+            </button>
+          </div>
+          <div class="detail"></div>
+          <div class="viewer-controls">
+            <button type="button" class="previous" aria-label="Previous screenshot">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <span aria-live="polite"></span>
+            <button type="button" class="next" aria-label="Next screenshot">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-heading">
+      <div class="wrap">
+        <img loading="lazy" width="104" height="104" src="assets/lumacurve.png" alt="">
+        <h2 id="download-heading">Download now</h2>
+        <p>LumaCurve for Apple silicon Macs running macOS 15.2 or later.</p>
+        <!-- Replace this placeholder with the public Mac App Store product link at launch. -->
+        <button type="button" class="store-button" disabled aria-describedby="store-status">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+          Mac App Store
+        </button>
+        <p id="store-status">App Store link coming soon</p>
       </div>
     </section>
 

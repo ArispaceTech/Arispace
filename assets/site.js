@@ -48,16 +48,98 @@ if (gamma) {
 
 const views = document.querySelector(".views");
 if (views) {
-  const buttons = views.querySelectorAll("button");
-  function showView(target) {
-    for (const button of buttons) {
-      const active = button === target;
-      button.setAttribute("aria-pressed", String(active));
-      document.getElementById(button.dataset.view).hidden = !active;
-    }
+  const tiles = [...views.querySelectorAll("button")];
+  const slides = tiles.map(tile => document.getElementById(tile.dataset.view));
+  const viewer = document.querySelector(".viewer");
+  const detail = viewer.querySelector(".detail");
+  const filter = document.querySelector("#gamma-map").cloneNode(true);
+  filter.id = "sample-map";
+  document.querySelector(".filter-def defs").append(filter);
+  const curves = [...filter.querySelectorAll("feComponentTransfer > *")];
+  let current = 0;
+
+  // Each example uses the app's master gamma multiplied by the three RGB values.
+  // This filter is separate from the homepage slider and applies only to the sample desktop.
+  function compare(slide, choice) {
+    const [master, ...channels] = choice.dataset.levels.split(" ").map(Number);
+    curves.forEach((curve, i) => curve.setAttribute("exponent", String(1 / (master * channels[i]))));
+    slide.querySelectorAll("[data-levels]").forEach(option => {
+      option.setAttribute("aria-pressed", String(option === choice));
+    });
   }
-  for (const button of buttons) button.addEventListener("click", () => showView(button));
-  showView(buttons[0]);
+
+  function show(index) {
+    current = (index + tiles.length) % tiles.length;
+    tiles.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === current));
+      slides[i].hidden = i !== current;
+    });
+    const slide = slides[current];
+    const choice = slide.querySelector('[data-levels][aria-pressed="true"]');
+    if (choice) compare(slide, choice);
+    viewer.querySelector("h3").textContent = slide.querySelector("h3").textContent;
+    viewer.querySelector(".viewer-controls span").textContent = (current + 1) + " / " + tiles.length;
+    if (viewer.open) detail.replaceChildren(slide.querySelector(".window").cloneNode(true));
+  }
+
+  tiles.forEach((tile, i) => {
+    const slide = slides[i];
+    const thumb = slide.querySelector(".window").cloneNode(true);
+    thumb.setAttribute("aria-hidden", "true");
+    thumb.querySelector("img").alt = "";
+    tile.append(thumb);
+    tile.addEventListener("click", () => show(i));
+    const options = slide.querySelector(".compare");
+    if (options) {
+      slide.classList.add("adjustable");
+      options.hidden = false;
+      options.querySelectorAll("button").forEach(option => {
+        option.addEventListener("click", () => compare(slide, option));
+      });
+    }
+    const expand = slide.querySelector(".enlarge");
+    if (typeof viewer.showModal === "function") {
+      expand.hidden = false;
+      expand.addEventListener("click", () => {
+        viewer.showModal();
+        show(i);
+      });
+    }
+  });
+  viewer.querySelector(".close").addEventListener("click", () => viewer.close());
+  viewer.querySelector(".previous").addEventListener("click", () => show(current - 1));
+  viewer.querySelector(".next").addEventListener("click", () => show(current + 1));
+  viewer.addEventListener("close", () => {
+    detail.replaceChildren();
+    slides[current].querySelector(".enlarge").focus({ preventScroll: true });
+  });
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+  for (const group of [views, viewer]) {
+    group.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1));
+      if (group === views) tiles[current].focus();
+    });
+  }
+
+  function enableSwipe(area) {
+    let start;
+    area.addEventListener("touchstart", event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    area.addEventListener("touchend", event => {
+      if (!start || event.touches.length || window.visualViewport?.scale > 1) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+  enableSwipe(detail);
+  slides.forEach(slide => enableSwipe(slide.querySelector(".desktop")));
+  show(0);
   views.hidden = false;
 }
 
