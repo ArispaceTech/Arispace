@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://arispacetech.github.io/Arispace/assets/lumacurve.png">
   <link rel="icon" type="image/png" href="./assets/lumacurve.png">
-  <link rel="stylesheet" href="./assets/site.css">
-  <script src="./assets/site.js" defer></script>
+  <link rel="stylesheet" href="./assets/site.css?v=3">
+  <script src="./assets/site.js?v=3" defer></script>
 </head>
 <body class="home">
   <a href="#main" class="skip">Skip to content</a>
@@ -43,7 +43,386 @@
           </filter>
         </defs>
       </svg>
-      <img class="landscape" src="assets/alpenglow.svg" alt="" fetchpriority="high">
+      <!-- Keep the full mountain scene on the page, including when opened from disk. -->
+      <div class="landscape" aria-hidden="true">
+        <svg class="panorama" viewBox="0 0 1920 840" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <defs>
+            <radialGradient id="nebula">
+              <stop stop-color="#999bff" stop-opacity=".74"/><stop offset=".42" stop-color="#876cfc" stop-opacity=".48"/><stop offset="1" stop-color="#6a3ecc" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="stardust" x1=".08" y1=".5" x2="1" y2=".2">
+              <stop stop-color="#abb2ff" stop-opacity="0"/><stop offset=".5" stop-color="#a588ff" stop-opacity=".9"/><stop offset="1" stop-color="#8081ff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#0e174e"/><stop offset=".25" stop-color="#48459b"/>
+              <stop offset=".48" stop-color="#b661ae"/><stop offset=".7" stop-color="#f98792"/>
+              <stop offset="1" stop-color="#ffd0a6"/>
+            </linearGradient>
+            <radialGradient id="dusk" cx=".63" cy=".83" r=".56" gradientTransform="matrix(1 0 0 1.28 0 -.24)">
+              <stop stop-color="#fff3af"/><stop offset=".18" stop-color="#ffba7b"/>
+              <stop offset=".43" stop-color="#ff736c" stop-opacity=".93"/>
+              <stop offset=".78" stop-color="#eb5780" stop-opacity=".38"/><stop offset="1" stop-color="#c84997" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="corona">
+              <stop stop-color="#fff1bf"/><stop offset=".43" stop-color="#ffbc7e" stop-opacity=".6"/>
+              <stop offset="1" stop-color="#ff8f7e" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sun" x2="0" y2="1">
+              <stop stop-color="#fff9d6"/><stop offset="1" stop-color="#ffd597"/>
+            </linearGradient>
+            <linearGradient id="vapor" x1=".02" y1=".9" x2=".96" y2=".1">
+              <stop stop-color="#ffa375" stop-opacity=".05"/><stop offset=".45" stop-color="#ff9982" stop-opacity=".88"/>
+              <stop offset="1" stop-color="#ed83ab" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="far" x2="0" y2="1">
+              <stop stop-color="#a45896"/><stop offset="1" stop-color="#fa91a1"/>
+            </linearGradient>
+            <linearGradient id="range" x2=".2" y2="1">
+              <stop stop-color="#623f88"/><stop offset="1" stop-color="#9773c5"/>
+            </linearGradient>
+            <linearGradient id="stone" x1=".36" y1="0" x2=".56" y2="1">
+              <stop stop-color="#452c66"/><stop offset=".27" stop-color="#242568"/>
+              <stop offset=".59" stop-color="#494895"/><stop offset="1" stop-color="#8873b4"/>
+            </linearGradient>
+            <linearGradient id="ice" x1=".3" y1="0" x2=".55" y2="1">
+              <stop stop-color="#d298d1"/><stop offset=".32" stop-color="#9681d5"/>
+              <stop offset=".7" stop-color="#6667be"/><stop offset="1" stop-color="#454996"/>
+            </linearGradient>
+            <linearGradient id="snow" x1=".18" y1=".09" x2=".66" y2=".96">
+              <stop stop-color="#ffedb7"/><stop offset=".28" stop-color="#ffc18c"/>
+              <stop offset=".55" stop-color="#ff8e87"/><stop offset="1" stop-color="#c0598e"/>
+            </linearGradient>
+            <linearGradient id="strait" x2=".25" y2=".95">
+              <stop stop-color="#232263"/><stop offset="1" stop-color="#4b4395"/>
+            </linearGradient>
+            <linearGradient id="blue" x1=".1" x2=".87" y2=".6">
+              <stop stop-color="#0e194c"/><stop offset="1" stop-color="#38357c"/>
+            </linearGradient>
+            <linearGradient id="bank" x1=".8" y1=".9" x2=".36" y2=".1">
+              <stop stop-color="#14194d"/><stop offset="1" stop-color="#080f34"/>
+            </linearGradient>
+            <linearGradient id="water" x2="0" y2="1">
+              <stop stop-color="#8576bd"/><stop offset=".24" stop-color="#494897"/>
+              <stop offset=".6" stop-color="#2a306e"/><stop offset="1" stop-color="#11193d"/>
+            </linearGradient>
+            <radialGradient id="light" cx=".52" cy="0" r=".475" gradientTransform="scale(1 3.4)">
+              <stop stop-color="#ffbe92"/><stop offset=".39" stop-color="#ff7881" stop-opacity=".89"/>
+              <stop offset=".74" stop-color="#d45992" stop-opacity=".4"/><stop offset="1" stop-color="#885cbd" stop-opacity="0"/>
+            </radialGradient>
+            <path id="fir" d="M0 0 -2 12 -1 11 -4 18 -2 17 -6 26 -3 24 -8 34 -5 33 -10 43 -2 41 -2 48 2 48 2 41 10 43 5 33 8 34 4 25 6 26 2 17 4 18 1 11 2 12Z"/>
+            <g id="stand">
+              <use href="#fir" transform="translate(0 17) scale(.7)"/>
+              <use href="#fir" transform="translate(10 9) scale(.88)"/>
+              <use href="#fir" transform="translate(23 22) scale(.6)"/>
+              <use href="#fir" transform="translate(32 0) scale(1.1)"/>
+              <use href="#fir" transform="translate(45 24) scale(.56)"/>
+              <use href="#fir" transform="translate(52 15) scale(.78)"/>
+              <use href="#fir" transform="translate(65 8) scale(.9)"/>
+              <use href="#fir" transform="translate(74 27) scale(.55)"/>
+            </g>
+          </defs>
+
+          <g id="alpine-scene">
+          <!-- Twilight and high cirrus -->
+          <path fill="url(#sky)" d="M0 0h1920v535H0z"/>
+          <path fill="url(#dusk)" d="M0 0h1920v535H0z"/>
+          <!-- A quiet arc of starlight -->
+          <g id="galaxy">
+          <g transform="rotate(-12 1170 145)">
+            <ellipse cx="1200" cy="145" rx="792" ry="136" fill="url(#nebula)" opacity=".5"/>
+            <ellipse cx="1292" cy="156" rx="520" ry="56" fill="url(#nebula)" opacity=".24"/>
+          </g>
+          <path fill="url(#stardust)" opacity=".3" d="M486 350 Q1242 54 1920 28V163Q1483 98 1030 209T486 350Z"/>
+          <path fill="url(#stardust)" opacity=".18" d="M509 343C804 193 1353 51 1730 80C1323 58 1106 245 509 343Z"/>
+          <g fill="#feecff" opacity=".84">
+              <circle cx="744" cy="176" r="0.49" opacity="0.72"/>
+              <circle cx="498" cy="227" r="0.78" opacity="0.70"/>
+              <circle cx="1779" cy="78" r="0.69" opacity="0.62"/>
+              <circle cx="915" cy="88" r="0.81" opacity="0.64"/>
+              <circle cx="1462" cy="67" r="0.50" opacity="0.48"/>
+              <circle cx="1725" cy="101" r="1.17" opacity="0.73"/>
+              <circle cx="186" cy="321" r="0.55" opacity="0.77"/>
+              <circle cx="1273" cy="41" r="1.16" opacity="0.83"/>
+              <circle cx="1009" cy="138" r="0.82" opacity="0.60"/>
+              <circle cx="1520" cy="49" r="1.15" opacity="0.89"/>
+              <circle cx="711" cy="237" r="1.31" opacity="0.98"/>
+              <circle cx="782" cy="155" r="0.68" opacity="0.46"/>
+              <circle cx="820" cy="177" r="0.50" opacity="0.57"/>
+              <circle cx="1528" cy="82" r="0.49" opacity="0.74"/>
+              <circle cx="676" cy="233" r="0.88" opacity="0.39"/>
+              <circle cx="1623" cy="101" r="0.49" opacity="0.60"/>
+              <circle cx="1347" cy="118" r="0.56" opacity="0.75"/>
+              <circle cx="696" cy="201" r="0.49" opacity="0.37"/>
+              <circle cx="503" cy="236" r="0.56" opacity="0.62"/>
+              <circle cx="1443" cy="86" r="0.63" opacity="0.47"/>
+              <circle cx="1142" cy="101" r="0.56" opacity="0.77"/>
+              <circle cx="488" cy="276" r="0.59" opacity="0.84"/>
+              <circle cx="414" cy="322" r="0.53" opacity="0.47"/>
+              <circle cx="1269" cy="58" r="0.49" opacity="0.81"/>
+              <circle cx="188" cy="335" r="0.52" opacity="0.61"/>
+              <circle cx="1630" cy="85" r="0.67" opacity="0.62"/>
+              <circle cx="1811" cy="107" r="0.64" opacity="0.67"/>
+              <circle cx="1169" cy="131" r="0.97" opacity="0.87"/>
+              <circle cx="1189" cy="104" r="1.49" opacity="0.68"/>
+              <circle cx="1302" cy="152" r="0.61" opacity="0.63"/>
+              <circle cx="734" cy="180" r="0.49" opacity="0.78"/>
+              <circle cx="1866" cy="112" r="0.49" opacity="0.68"/>
+              <circle cx="1887" cy="49" r="0.91" opacity="1.00"/>
+              <circle cx="1868" cy="76" r="1.55" opacity="0.88"/>
+              <circle cx="1701" cy="119" r="0.73" opacity="0.82"/>
+              <circle cx="1176" cy="113" r="0.97" opacity="0.91"/>
+              <circle cx="639" cy="247" r="1.01" opacity="0.48"/>
+              <circle cx="1402" cy="93" r="0.49" opacity="0.93"/>
+              <circle cx="728" cy="247" r="0.49" opacity="0.74"/>
+              <circle cx="1445" cy="98" r="0.49" opacity="0.94"/>
+              <circle cx="1394" cy="71" r="0.49" opacity="0.91"/>
+              <circle cx="711" cy="198" r="0.49" opacity="0.48"/>
+              <circle cx="1463" cy="146" r="1.37" opacity="0.43"/>
+              <circle cx="456" cy="211" r="0.49" opacity="0.67"/>
+              <circle cx="926" cy="206" r="1.73" opacity="0.80"/>
+              <circle cx="629" cy="246" r="1.56" opacity="0.41"/>
+              <circle cx="782" cy="190" r="0.83" opacity="0.64"/>
+              <circle cx="1783" cy="75" r="0.49" opacity="0.76"/>
+              <circle cx="774" cy="189" r="0.49" opacity="0.60"/>
+              <circle cx="1053" cy="95" r="0.58" opacity="0.61"/>
+              <circle cx="251" cy="330" r="0.50" opacity="0.74"/>
+              <circle cx="1697" cy="102" r="0.58" opacity="0.61"/>
+              <circle cx="1893" cy="135" r="0.49" opacity="0.51"/>
+              <circle cx="391" cy="321" r="0.59" opacity="0.96"/>
+              <circle cx="1324" cy="87" r="1.58" opacity="0.70"/>
+              <circle cx="915" cy="173" r="0.50" opacity="0.60"/>
+              <circle cx="893" cy="136" r="0.56" opacity="0.55"/>
+              <circle cx="313" cy="316" r="0.52" opacity="0.43"/>
+              <circle cx="490" cy="274" r="0.52" opacity="0.61"/>
+              <circle cx="1911" cy="76" r="1.23" opacity="0.69"/>
+              <circle cx="1388" cy="122" r="0.64" opacity="0.86"/>
+              <circle cx="1288" cy="117" r="0.49" opacity="0.96"/>
+              <circle cx="267" cy="325" r="1.02" opacity="0.64"/>
+              <circle cx="1129" cy="129" r="0.53" opacity="0.98"/>
+              <circle cx="1316" cy="78" r="0.79" opacity="0.75"/>
+              <circle cx="1562" cy="105" r="0.49" opacity="0.82"/>
+              <circle cx="775" cy="244" r="0.49" opacity="0.88"/>
+              <circle cx="1352" cy="80" r="0.49" opacity="0.43"/>
+              <circle cx="1723" cy="125" r="1.34" opacity="0.81"/>
+              <circle cx="1918" cy="115" r="0.92" opacity="0.92"/>
+              <circle cx="750" cy="168" r="0.66" opacity="0.64"/>
+              <circle cx="818" cy="190" r="0.49" opacity="0.84"/>
+              <circle cx="403" cy="319" r="0.51" opacity="0.67"/>
+              <circle cx="1434" cy="103" r="0.55" opacity="0.56"/>
+              <circle cx="1669" cy="73" r="0.60" opacity="0.63"/>
+              <circle cx="1119" cy="158" r="0.51" opacity="0.62"/>
+              <circle cx="642" cy="256" r="0.53" opacity="0.68"/>
+              <circle cx="1564" cy="122" r="1.06" opacity="0.60"/>
+              <circle cx="359" cy="295" r="0.88" opacity="0.62"/>
+              <circle cx="1210" cy="96" r="0.50" opacity="0.57"/>
+              <circle cx="1059" cy="165" r="0.86" opacity="0.64"/>
+              <circle cx="712" cy="192" r="0.55" opacity="0.74"/>
+              <circle cx="1168" cy="92" r="0.49" opacity="0.70"/>
+              <circle cx="517" cy="222" r="0.49" opacity="0.69"/>
+              <circle cx="1483" cy="151" r="0.69" opacity="0.81"/>
+              <circle cx="1840" cy="111" r="0.49" opacity="0.57"/>
+              <circle cx="789" cy="186" r="1.26" opacity="0.91"/>
+              <circle cx="472" cy="272" r="0.54" opacity="0.82"/>
+              <circle cx="872" cy="171" r="0.86" opacity="0.71"/>
+              <circle cx="1585" cy="142" r="0.49" opacity="0.88"/>
+              <circle cx="1073" cy="123" r="1.85" opacity="0.73"/>
+              <circle cx="1276" cy="149" r="0.59" opacity="0.97"/>
+              <circle cx="1561" cy="106" r="0.49" opacity="0.40"/>
+              <circle cx="1574" cy="134" r="0.50" opacity="0.81"/>
+              <circle cx="344" cy="300" r="0.49" opacity="0.99"/>
+              <circle cx="819" cy="163" r="0.49" opacity="0.83"/>
+              <circle cx="1205" cy="110" r="0.49" opacity="0.67"/>
+              <circle cx="1348" cy="92" r="0.50" opacity="0.55"/>
+              <circle cx="1078" cy="148" r="0.49" opacity="0.67"/>
+              <circle cx="437" cy="330" r="0.49" opacity="0.70"/>
+              <circle cx="1155" cy="113" r="0.54" opacity="0.62"/>
+              <circle cx="1415" cy="98" r="0.73" opacity="0.62"/>
+              <circle cx="1616" cy="206" r="1.84" opacity="0.63"/>
+              <circle cx="986" cy="33" r="0.51" opacity="0.85"/>
+              <circle cx="1817" cy="184" r="0.50" opacity="0.51"/>
+              <circle cx="1228" cy="196" r="0.49" opacity="0.55"/>
+              <circle cx="478" cy="73" r="0.94" opacity="0.80"/>
+              <circle cx="268" cy="259" r="0.58" opacity="0.54"/>
+              <circle cx="1165" cy="305" r="0.54" opacity="0.85"/>
+              <circle cx="712" cy="102" r="0.64" opacity="0.58"/>
+              <circle cx="100" cy="152" r="0.52" opacity="0.37"/>
+              <circle cx="1627" cy="230" r="0.83" opacity="0.78"/>
+              <circle cx="1114" cy="42" r="0.79" opacity="0.40"/>
+              <circle cx="556" cy="231" r="1.44" opacity="0.93"/>
+              <circle cx="1385" cy="49" r="0.49" opacity="0.42"/>
+              <circle cx="612" cy="298" r="0.49" opacity="0.99"/>
+              <circle cx="275" cy="93" r="0.49" opacity="0.69"/>
+              <circle cx="85" cy="175" r="0.72" opacity="0.39"/>
+              <circle cx="823" cy="178" r="1.16" opacity="0.37"/>
+              <circle cx="1339" cy="47" r="0.49" opacity="0.81"/>
+              <circle cx="1043" cy="140" r="0.49" opacity="0.43"/>
+              <circle cx="752" cy="282" r="1.17" opacity="0.80"/>
+              <circle cx="88" cy="102" r="0.51" opacity="0.99"/>
+              <circle cx="640" cy="112" r="0.54" opacity="0.70"/>
+              <circle cx="554" cy="220" r="0.54" opacity="0.84"/>
+              <circle cx="303" cy="146" r="0.51" opacity="0.85"/>
+              <circle cx="359" cy="158" r="0.96" opacity="0.37"/>
+              <circle cx="389" cy="104" r="0.49" opacity="0.82"/>
+              <circle cx="573" cy="319" r="1.86" opacity="0.43"/>
+              <circle cx="1409" cy="198" r="1.85" opacity="0.93"/>
+              <circle cx="215" cy="53" r="0.57" opacity="1.00"/>
+              <circle cx="1142" cy="121" r="0.69" opacity="0.88"/>
+              <circle cx="536" cy="315" r="1.21" opacity="0.46"/>
+              <circle cx="1322" cy="65" r="0.55" opacity="0.79"/>
+              <circle cx="557" cy="261" r="0.50" opacity="0.64"/>
+              <circle cx="1020" cy="6" r="1.06" opacity="0.42"/>
+              <circle cx="418" cy="108" r="0.67" opacity="0.59"/>
+              <circle cx="1328" cy="158" r="0.50" opacity="0.92"/>
+              <circle cx="1021" cy="60" r="0.49" opacity="0.39"/>
+              <circle cx="1558" cy="238" r="0.50" opacity="0.58"/>
+              <circle cx="1141" cy="278" r="0.49" opacity="0.61"/>
+              <circle cx="266" cy="309" r="0.52" opacity="0.76"/>
+              <circle cx="1918" cy="231" r="0.49" opacity="0.62"/>
+              <circle cx="1569" cy="255" r="0.84" opacity="0.76"/>
+              <circle cx="1201" cy="259" r="0.61" opacity="0.95"/>
+              <circle cx="213" cy="146" r="0.49" opacity="0.94"/>
+              <circle cx="887" cy="149" r="1.11" opacity="0.79"/>
+              <circle cx="1538" cy="125" r="0.49" opacity="0.41"/>
+              <circle cx="1416" cy="82" r="0.50" opacity="0.56"/>
+              <circle cx="435" cy="52" r="0.80" opacity="1.00"/>
+              <circle cx="628" cy="19" r="0.51" opacity="0.36"/>
+              <circle cx="933" cy="255" r="1.38" opacity="0.92"/>
+              <circle cx="106" cy="108" r="1.09" opacity="0.46"/>
+              <circle cx="1458" cy="117" r="0.63" opacity="0.70"/>
+              <circle cx="1433" cy="85" r="0.57" opacity="0.50"/>
+              <circle cx="172" cy="304" r="0.51" opacity="0.80"/>
+              <circle cx="1885" cy="91" r="1.48" opacity="0.47"/>
+              <circle cx="425" cy="127" r="0.65" opacity="0.37"/>
+              <circle cx="1381" cy="282" r="1.48" opacity="0.80"/>
+              <circle cx="1059" cy="182" r="0.53" opacity="0.63"/>
+              <circle cx="1862" cy="88" r="0.50" opacity="0.43"/>
+              <circle cx="1066" cy="120" r="1.36" opacity="0.72"/>
+              <circle cx="292" cy="119" r="0.90" opacity="0.48"/>
+              <circle cx="1718" cy="120" r="0.63" opacity="0.66"/>
+              <circle cx="777" cy="69" r="0.56" opacity="0.97"/>
+              <circle cx="455" cy="257" r="0.83" opacity="0.86"/>
+              <circle cx="133" cy="56" r="1.31" opacity="0.73"/>
+            </g>
+          <g fill="#e4d9ff" opacity=".85">
+            <circle cx="1844" cy="86" r="1.7"/><circle cx="1759" cy="142" r="1.2"/>
+            <circle cx="1583" cy="73" r="1.5"/><circle cx="1407" cy="118" r="1.2"/>
+            <circle cx="1285" cy="82" r="1.7"/><circle cx="1142" cy="131" r="1.3"/>
+            <circle cx="990" cy="55" r="1"/><circle cx="899" cy="157" r="1.7"/>
+            <circle cx="832" cy="93" r="1.3"/><circle cx="772" cy="214" r="1.6"/>
+            <circle cx="717" cy="67" r="1.3"/><circle cx="617" cy="105" r="1.3"/>
+            <circle cx="354" cy="113" r="1.7"/><circle cx="246" cy="185" r="1.8"/>
+            <circle cx="579" cy="172" r="1.9"/><circle cx="1039" cy="189" r="1.6"/>
+            <path d="M919 101l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5zM1661 144l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+          </g>
+            <path fill="#fff5ee" opacity=".9" d="M1308 108l1.3 5 5 1.3-5 1.3-1.3 5-1.3-5-5-1.3 5-1.3zM701 167l1 3.4 3.4 1-3.4 1-1 3.4-1-3.4-3.4-1 3.4-1zM1075 53l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+          </g>
+          <g fill="url(#vapor)">
+            <path d="M437 353Q647 308 789 285L738 299 1176 221Q1016 266 920 276L966 263Q831 291 806 290L668 323 696 309Z" opacity=".54"/>
+            <path d="M622 364L905 306 888 313 1219 265 1059 298 1088 287 977 308Q886 333 807 336L837 327Z"/>
+            <path d="M1012 247Q1175 200 1244 191L1228 198 1455 141Q1236 206 1177 212Z" opacity=".55"/>
+            <path d="M1489 283Q1648 221 1742 217L1707 230 1920 159V180Q1810 221 1694 238L1667 249Z" opacity=".8"/>
+            <path d="M1519 344L1762 276 1745 287 1920 248V282L1865 285 1883 275 1749 306 1785 290Z"/>
+          </g>
+          <circle cx="1107" cy="363" r="245" fill="url(#corona)"/>
+          <circle cx="1107" cy="367" r="49" fill="url(#sun)"/>
+          <g fill="#ffe0b2" opacity=".66">
+            <path d="M820 372L1082 345 989 359 1003 361Z"/>
+            <path d="M1114 344L1322 315 1178 340 1216 331Z"/>
+            <path d="M1310 268l96-17-36 9zM1584 307l122-30-34 13zM879 333l91-17-31 10z"/>
+          </g>
+          <path fill="#ff996d" opacity=".55" d="M979 383L1141 366 1088 375 1176 372 1066 384 1094 379Z"/>
+
+          <!-- Successive ridgelines fade into the pass. -->
+          <path fill="url(#far)" d="M0 341L745 380 792 364 857 405 884 391 900 391 948 350 966 360 971 358 1002 382 1027 390 1055 416 1091 396 1107 400 1139 379 1163 386 1237 350 1306 372 1440 332 1620 370 1722 311 1771 329 1841 274 1856 278 1879 268 1920 240V606H0Z"/>
+          <path fill="#ffb69d" d="M898 395L948 350 966 360 943 359 949 368 928 386 936 374ZM1074 410L1091 396 1107 400 1092 400ZM1789 318L1841 274 1856 278 1836 283 1827 299 1832 288Z"/>
+          <path fill="url(#range)" d="M0 365L619 383 692 366 743 399 784 402 815 427 840 426 864 410 909 433 948 417 960 418 983 402 1011 421 1031 428 1059 445 1103 416 1146 390 1162 391 1214 331 1260 345 1340 302 1610 357 1673 310 1715 324 1737 314 1758 325 1799 315 1872 282 1920 305V639H0Z"/>
+          <path fill="#d180b0" d="M810 457L864 410 887 422 862 416ZM935 440L983 402 1006 418 981 413 986 422 971 420ZM1126 406L1146 390 1152 396ZM1709 351L1737 314 1758 325 1741 322Z"/>
+          <path fill="#6e509e" d="M983 402L1011 421 1031 428 1059 445 1129 491 1024 455 1002 447 1018 451ZM865 411L909 433 942 470Z"/>
+          <!-- Main summit, with the light falling across the west face -->
+          <path fill="url(#stone)" d="M636 585L809 502 859 506 942 476 981 472 1054 438 1124 421 1193 371 1217 344 1240 346 1274 310 1305 301 1369 240 1387 233 1428 182 1446 175 1458 160 1473 173 1512 205 1532 235 1554 245 1590 284 1629 299 1660 343 1695 321 1711 324 1728 303 1764 328 1804 345 1827 359 1875 329 1920 322V655H631Z"/>
+          <path fill="url(#snow)" d="M839 523L942 476 981 472 1054 438 1124 421 1193 371 1217 344 1240 346 1274 310 1305 301 1369 240 1387 233 1428 182 1446 175 1458 160 1442 197 1426 219 1422 247 1392 267 1399 281 1375 298 1331 364 1326 353 1261 410 1215 428 1198 446 1158 459 1176 443 1111 462 1122 450 1068 481 1023 481Z"/>
+          <path fill="#ffe4b2" d="M1246 358L1282 310 1305 301 1369 240 1387 233 1428 182 1446 175 1458 160 1441 190 1420 203 1400 243 1390 246 1385 258 1365 258 1328 308 1335 290 1297 317 1280 320Z"/>
+          <path fill="#ff997e" d="M1458 160L1473 173 1512 205 1532 235 1554 245 1590 284 1629 299 1643 319 1585 296 1586 308 1553 280 1543 263 1526 257 1495 215 1486 218 1471 192Z"/>
+          <path fill="#fff0c8" d="M1404 235L1428 182 1446 175 1458 160 1443 185 1433 188Z M1458 160L1492 192 1508 202 1500 201 1514 221 1473 182Z"/>
+          <path fill="#ab476f" d="M1441 190L1426 219 1422 247 1392 267 1406 245 1390 257 1416 222ZM1370 247L1320 315 1324 292ZM1332 316L1309 348 1290 360 1304 344 1281 360 1304 324 1306 338ZM1277 322L1255 354 1214 385 1229 379 1202 400 1190 403 1205 380 1223 369 1217 375Z"/>
+          <path fill="#663469" d="M1377 262L1353 309 1331 333 1335 317 1298 370 1280 387 1331 364 1375 298 1399 281 1392 267 1374 290 1347 321Z M1297 316L1265 370 1240 390 1268 354ZM1217 344L1223 357 1197 382 1132 419 1193 371Z"/>
+          <path fill="#ffb68e" d="M1209 367L1186 382 1171 400 1167 398 1124 421 1193 371 1217 344ZM1308 339L1215 428 1250 403 1246 416 1207 442 1173 448 1207 428 1196 430 1261 386 1256 397Z"/>
+          <path fill="url(#ice)" d="M1458 160L1469 200 1485 219 1496 218 1512 249 1507 250 1527 272 1565 293 1599 336 1647 354 1694 385 1676 378 1706 405 1628 375 1645 401 1620 388 1598 356 1583 356 1538 308 1564 346 1529 325 1506 289 1487 279 1473 237 1466 232 1461 211 1447 242 1452 219 1432 243Z"/>
+          <path fill="#c78cc3" d="M1458 160L1439 222 1451 201 1450 215 1462 188 1469 211 1475 216 1467 183ZM1469 211L1495 235 1501 260 1488 249 1492 270 1480 249ZM1532 255L1550 265 1571 293 1620 317 1634 336 1609 322 1613 333 1595 308 1564 295Z"/>
+          <path fill="#131b56" d="M1440 213L1423 280 1406 295 1397 327 1376 349 1377 337 1322 391 1362 331 1347 348 1386 289 1392 288 1392 302 1413 259ZM1455 237L1433 291 1441 289 1443 329 1430 334 1376 406 1439 347 1452 346 1464 318 1459 295 1463 286ZM1500 281L1525 326 1557 360 1539 353 1575 410 1564 400 1570 416 1514 355Z"/>
+          <path fill="url(#ice)" d="M1422 247L1410 287 1396 303 1383 343 1350 381 1358 376 1298 421 1294 441 1211 478 1264 436 1289 426 1316 392 1356 360 1355 363 1381 333 1399 288ZM1452 242L1422 309 1429 301 1418 345 1396 369 1408 364 1368 395 1382 373 1390 348 1401 342 1413 307ZM1470 271L1487 321 1479 311 1492 343 1492 380 1474 348 1453 364 1421 409 1419 389 1434 376 1429 374 1462 337Z"/>
+          <path fill="#f18a99" d="M1392 267L1360 323 1368 314 1331 364 1342 338 1360 303ZM1426 219L1410 259 1408 257 1414 239ZM1311 370L1280 402 1269 405 1213 450 1224 429 1272 392ZM1268 427L1208 471 1216 460 1176 482 1179 474Z"/>
+          <path fill="#5553a4" d="M1246 453L1303 417 1330 421 1371 393 1355 412 1412 371 1393 405 1428 388 1486 429 1504 422 1538 441 1568 432 1595 403 1613 411 1715 384 1654 435 1613 450 1546 529 1386 536 1354 512 1222 510 1183 482Z"/>
+          <path fill="url(#ice)" d="M1646 358L1695 321 1711 324 1728 303 1719 332 1701 340 1708 343 1660 367 1664 363 1612 390 1629 366 1582 354 1563 327 1579 339Z"/>
+          <path fill="#ff9f93" d="M1658 346L1695 321 1711 324 1728 303 1719 324 1691 339 1697 328ZM1728 303L1764 328 1804 345 1827 359 1800 352 1769 339 1778 354 1756 333 1746 336Z"/>
+          <path fill="#7675c6" d="M1728 303L1746 340 1792 392 1809 395 1833 421 1779 397 1768 388 1752 384 1741 356 1707 399 1718 367 1704 369 1667 391 1710 348ZM1557 370L1589 398 1635 398 1605 407 1606 422 1593 415ZM1546 429L1477 405 1474 391 1431 413 1464 404 1508 436Z"/>
+          <path fill="#343074" d="M794 552L963 500 1024 493 1105 466 1129 464 1166 445 1176 458 1236 426 1187 471 1155 482 1110 509 1079 509 1007 555ZM1206 530L1357 437 1389 426 1434 394 1400 434 1421 427 1382 461 1360 466 1296 511Z"/>
+
+          <!-- Blue ridges on the two sides of the lake -->
+          <path fill="url(#strait)" d="M1920 340L1864 366 1824 369 1792 396 1745 403 1719 423 1659 430 1588 456 1547 474 1493 475 1440 492 1390 491 1323 511 1250 514 1202 534 1122 543 1070 564 967 574 911 616 1067 667H1920Z"/>
+          <path fill="#3b3987" d="M0 352L444 366 540 431 620 418 701 451 726 450 793 477 818 473 956 518 1008 525 1078 545 1127 551 1242 603 1320 638 1368 673H0Z"/>
+          <path fill="url(#blue)" d="M0 214L91 228 187 267 211 267 259 288 272 302 340 322 407 358 430 359 523 409 558 437 662 462 711 486 808 493 844 507 928 536 1038 569 1092 596 1172 611 1277 660H0Z"/>
+          <path fill="#22205c" d="M1920 387L1866 420 1816 431 1771 455 1720 467 1633 504 1555 515 1470 551 1396 557 1329 577 1225 586 1145 614 1038 634 962 657H1920Z"/>
+          <path fill="url(#bank)" d="M0 326L82 358 198 377 237 395 307 403 422 458 502 474 575 511 676 531 788 572 825 574 932 615 1017 643 1045 671H0Z"/>
+          <path fill="#13184c" d="M1920 455L1849 492 1807 501 1740 540 1543 577 1498 598 1399 605 1308 634 1222 639 1170 664H1920Z"/>
+          <!-- Lake and reflections -->
+          <path fill="url(#water)" d="M0 652h1920v188H0Z"/>
+          <path fill="url(#light)" d="M700 652h775v188H700Z"/>
+          <path fill="#25255e" opacity=".73" d="M1248 652H1920V840L1858 779 1709 744 1740 740 1562 714 1607 708 1434 683 1485 679 1358 670 1396 666Z"/>
+          <path fill="#0b1637" opacity=".75" d="M0 652H1049L875 666 950 668 879 674 918 677 789 687 838 689 758 706 775 710 647 726 716 730 500 753 536 757 325 790 215 840H0Z"/>
+          <path fill="#ffdaab" opacity=".8" d="M1048 653h115l-48 2zM1053 660h91l-59 2zM1020 669l120-2 35 2-71 1zM1067 675h64l-23 2zM1082 686h85l-27 2zM1043 694h90l-31 2zM1068 708l59-1 32 2-74 1z"/>
+          <path fill="#ff9c92" opacity=".64" d="M1010 681l90-2 77 2zM960 697h105l-45 2zM1104 715l94-1 37 1-69 2zM1040 728l136-2 74 3-118 1zM1103 739l94-2-15 3zM990 745h120l-24 2zM1061 770l143-3 35 3-120 1zM939 779h129l-49 3zM1138 801h150l-44 3z"/>
+          <path fill="#b395d7" opacity=".52" d="M894 661l167 1-84 2zM1228 661h209l-74 2zM846 675l159-1-74 3zM1212 680h141l-67 2zM791 692l158-3-42 3zM1238 699l272 2-136 1zM692 723l300-5-90 5zM1331 730l244 1-45 2zM573 750l238-5 107 3zM778 769l204-3-85 4zM1266 765l350 1-126 3zM749 796l221-4 62 4zM1319 816h365l-195 3z"/>
+          <path fill="#22255d" opacity=".72" d="M728 703l264 1-158 3zM1242 710l254-2-60 4zM852 734l291 4-212 1zM1151 747l277 1-56 3zM549 752l181-1 281 3zM971 785l262-1 131 4zM583 812l375-4-22 4zM976 825l238-3 102 4z"/>
+
+          <!-- Near shore -->
+          <g fill="#0b1035">
+            <path d="M0 451L116 493 193 500 240 519 334 528 375 547 460 553 522 584 613 598 705 625 759 632 863 649 905 652 967 659 754 665 511 661 371 680 88 683 0 693Z"/>
+            <use href="#stand" transform="translate(431 524) scale(.78)"/>
+            <use href="#stand" transform="translate(490 540) scale(.88)"/>
+            <use href="#stand" transform="translate(550 553) scale(.9)"/>
+            <use href="#stand" transform="translate(619 581) scale(.56)"/>
+            <use href="#stand" transform="translate(664 594) scale(.54)"/>
+            <use href="#stand" transform="translate(700 604) scale(.53)"/>
+            <use href="#stand" transform="translate(737 611) scale(.47)"/>
+            <use href="#stand" transform="translate(772 619) scale(.42)"/>
+            <use href="#stand" transform="translate(802 629) scale(.3)"/>
+            <use href="#stand" transform="translate(825 632) scale(.31)"/>
+            <use href="#stand" transform="translate(849 638) scale(.22)"/>
+            <use href="#stand" transform="translate(866 642) scale(.2)"/>
+            <path d="M1920 539L1870 558 1800 588 1700 599 1643 623 1580 635 1497 643 1420 649 1370 653 1535 657 1645 655 1730 666 1920 680Z"/>
+            <use href="#stand" transform="translate(1867 498) scale(1.36)"/>
+            <use href="#stand" transform="translate(1816 520) scale(1.25)"/>
+            <use href="#stand" transform="translate(1750 550) scale(.94)"/>
+            <use href="#stand" transform="translate(1697 561) scale(.9)"/>
+            <use href="#stand" transform="translate(1640 584) scale(.83)"/>
+            <use href="#stand" transform="translate(1592 605) scale(.65)"/>
+            <use href="#stand" transform="translate(1540 618) scale(.52)"/>
+            <use href="#stand" transform="translate(1500 623) scale(.47)"/>
+          </g>
+          <g fill="#070b26">
+            <path d="M0 558L143 576 309 622 363 626 470 655 553 663 597 677 716 698 769 712 518 725 381 726 353 733 464 746 175 743 122 751 279 763 0 776Z"/>
+            <use href="#stand" transform="translate(0 367) scale(5.4)"/>
+            <use href="#stand" transform="translate(80 473) scale(3.2)"/>
+            <use href="#stand" transform="translate(269 515) scale(2.6)"/>
+            <use href="#stand" transform="translate(416 558) scale(2.3)"/>
+            <use href="#stand" transform="translate(497 604) scale(1.67)"/>
+            <use href="#stand" transform="translate(590 637) scale(1.13)"/>
+            <use href="#stand" transform="translate(668 664) scale(.76)"/>
+            <path d="M1920 595L1864 621 1817 652 1785 673 1651 697 1623 704 1535 718 1658 724 1651 730 1842 753 1920 772Z"/>
+            <use href="#stand" transform="translate(1849 456) scale(3.85)"/>
+            <use href="#stand" transform="translate(1778 551) scale(2.5)"/>
+            <use href="#stand" transform="translate(1705 608) scale(1.76)"/>
+            <use href="#stand" transform="translate(1632 643) scale(1.43)"/>
+            <use href="#stand" transform="translate(1605 670) scale(.88)"/>
+          </g>
+          </g>
+        </svg>
+        <svg class="higher-sky" viewBox="535 -56 640 490" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <use href="#galaxy" transform="translate(-80 90)"/>
+          <use href="#galaxy" transform="translate(1820 20) scale(-1 1)" opacity=".58"/>
+        </svg>
+      </div>
       <div class="wrap hero-grid">
         <div class="intro">
           <h1 id="headline">LumaCurve<span class="visually-hidden"> - </span><span class="tagline">Control your Gamma</span></h1>
@@ -77,22 +456,127 @@
       </div>
     </section>
 
-    <section class="wrap features" id="features" aria-label="Features">
-      <article>
-        <svg class="icon sliders" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M3 5h9m4 0h5M3 12h3m4 0h11M3 19h11m4 0h3"/><circle cx="14" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="19" r="2"/></svg>
-        <h2>Gamma &amp; RGB</h2>
-        <p>Lift shadows or soften a color cast. Adjust each channel in steps as small as 0.001 on supported displays.</p>
-      </article>
-      <article>
-        <svg class="icon screens" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="1.4" y="3.25" width="16" height="11.5" rx="1.85"/><path d="M9 15v3.4m-4 0h6M18 10h2.8a1.8 1.8 0 0 1 1.8 1.8v7.4a1.8 1.8 0 0 1-1.8 1.8H16a1.8 1.8 0 0 1-1.8-1.8v-4"/></svg>
-        <h2>Display matching</h2>
-        <p>Compare the same test pattern across screens and use one display as your reference.</p>
-      </article>
-      <article>
-        <svg class="icon apps" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="2.5" y="2.5" width="7.5" height="7.5" rx="2"/><rect x="14" y="2.5" width="7.5" height="7.5" rx="2"/><rect x="2.5" y="14" width="7.5" height="7.5" rx="2"/><path d="M14 17.75h7.5m-3.75-3.75v7.5"/></svg>
-        <h2>App Rules</h2>
-        <p>Give your video player a different look. The selected screen switches back when you leave the app.</p>
-      </article>
+    <section class="wrap features" id="features" aria-label="Try LumaCurve features">
+      <div class="feature-list">
+        <article>
+          <h2 id="color-title">
+            <svg class="feature-icon" viewBox="0 0 36 36" aria-hidden="true">
+              <rect width="36" height="36" rx="9" fill="#242739"/>
+              <g stroke-width="3.2" stroke-linecap="round">
+                <path d="M7 10h22" stroke="#ff6165"/><path d="M7 18h22" stroke="#3ed683"/><path d="M7 26h22" stroke="#489fff"/>
+              </g>
+              <g fill="white"><circle cx="21" cy="10" r="3.2"/><circle cx="13" cy="18" r="3.2"/><circle cx="24" cy="26" r="3.2"/></g>
+            </svg>
+            Gamma &amp; RGB
+          </h2>
+          <p id="color-text">Use gamma to lift shadows or adjust red, green and blue to correct a color cast.<span> Move a slider to see its curve change.</span></p>
+        </article>
+        <article>
+          <h2 id="matching-title">
+            <svg class="feature-icon" viewBox="0 0 36 36" aria-hidden="true">
+              <defs><linearGradient id="screen-icon" x2="0" y2="1"><stop stop-color="#47bcff"/><stop offset="1" stop-color="#1666ea"/></linearGradient></defs>
+              <rect width="36" height="36" rx="9" fill="url(#screen-icon)"/>
+              <g stroke="white" fill="none" stroke-width="1.9" stroke-linecap="round">
+                <rect x="5" y="8.5" width="20" height="14" rx="2.4"/><path d="M14.8 22.5v4m-5 0h9"/>
+                <rect x="20.5" y="16.5" width="10.5" height="12" rx="2" fill="#368ff4"/>
+              </g>
+            </svg>
+            Display matching
+          </h2>
+          <p id="matching-text">Compare the same test pattern on two screens, using one as a reference.<span> Try setting Blue to 1.00 to match the two views.</span></p>
+        </article>
+        <article>
+          <h2 id="rules-title">
+            <svg class="feature-icon" viewBox="0 0 36 36" aria-hidden="true">
+              <defs><linearGradient id="rules-icon" x2="0" y2="1"><stop stop-color="#ad87ff"/><stop offset="1" stop-color="#6551dc"/></linearGradient></defs>
+              <rect width="36" height="36" rx="9" fill="url(#rules-icon)"/>
+              <g fill="#fff">
+                <rect x="7" y="7" width="9.4" height="9.4" rx="2.6"/><rect x="19.6" y="7" width="9.4" height="9.4" rx="2.6"/>
+                <rect x="7" y="19.6" width="9.4" height="9.4" rx="2.6"/>
+              </g>
+              <path d="M24.3 20v8.6m-4.3-4.3h8.6" stroke="white" stroke-linecap="round" stroke-width="2.3"/>
+            </svg>
+            App Rules
+          </h2>
+          <p id="rules-text">Give each app its own gamma setting. Switch apps and the whole selected display changes to match the active app.</p>
+        </article>
+      </div>
+
+      <div class="feature-stage" hidden>
+        <div class="example color-example" id="color-demo" role="group" aria-labelledby="color-title">
+          <div class="plot" aria-hidden="true">
+            <svg viewBox="0 0 240 150" preserveAspectRatio="none">
+              <defs>
+                <pattern id="grid" width="30" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M30 0H0V25" stroke="currentColor" stroke-width="1" fill="none" opacity=".28"/>
+                </pattern>
+                <filter id="rgb-map" color-interpolation-filters="sRGB">
+                  <feComponentTransfer>
+                    <feFuncR type="gamma" exponent="1"/><feFuncG type="gamma" exponent="1"/><feFuncB type="gamma" exponent="1"/>
+                  </feComponentTransfer>
+                </filter>
+              </defs>
+              <rect width="240" height="150" fill="url(#grid)" stroke="currentColor" stroke-opacity=".2"/>
+              <path d="M0 150 240 0" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 5"/>
+              <g class="channel red"><path/><circle cx="120" r="4.25"/></g>
+              <g class="channel green"><path/><circle cx="120" r="4.25"/></g>
+              <g class="channel blue"><path/><circle cx="120" r="4.25"/></g>
+            </svg>
+            <div class="ramp"></div>
+          </div>
+          <div class="channel-controls">
+            <div class="channel-head">
+              RGB Channels
+              <button type="button" id="clear-rgb" aria-label="Reset RGB preview to 1.00">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7.1M3 5v6h6"/></svg>Reset
+              </button>
+            </div>
+            <div class="red"><label for="demo-red">Red</label><input id="demo-red" type="range" min="0.50" max="1.80" step="0.01" value="0.76"><output for="demo-red">0.76</output></div>
+            <div class="green"><label for="demo-green">Green</label><input id="demo-green" type="range" min="0.50" max="1.80" step="0.01" value="1.08"><output for="demo-green">1.08</output></div>
+            <div class="blue"><label for="demo-blue">Blue</label><input id="demo-blue" type="range" min="0.50" max="1.80" step="0.01" value="1.32"><output for="demo-blue">1.32</output></div>
+          </div>
+        </div>
+
+        <div class="example matching-example" id="matching-demo" role="group" aria-labelledby="matching-title" hidden>
+          <div class="monitor-pair" aria-hidden="true">
+            <svg viewBox="420 0 1500 840"><use href="#alpine-scene"/></svg>
+            <svg viewBox="420 0 1500 840">
+              <defs>
+                <filter id="blue-map" color-interpolation-filters="sRGB">
+                  <feComponentTransfer><feFuncB type="gamma" exponent="1.6"/></feComponentTransfer>
+                </filter>
+              </defs>
+              <use href="#alpine-scene" filter="url(#blue-map)"/>
+            </svg>
+          </div>
+          <span>Reference</span>
+          <div class="blue">
+            <label for="match-blue">Blue</label><input id="match-blue" type="range" min="0.50" max="1.80" step="0.01" value="0.62"><output for="match-blue">0.62</output>
+          </div>
+        </div>
+
+        <div class="example rules-example" id="rules-demo" role="group" aria-labelledby="rules-title" hidden>
+          <svg class="rule-scene" viewBox="0 0 1920 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <filter id="rule-map" color-interpolation-filters="sRGB">
+                <feComponentTransfer>
+                  <feFuncR type="gamma" exponent="1"/><feFuncG type="gamma" exponent="1"/><feFuncB type="gamma" exponent="1"/>
+                </feComponentTransfer>
+              </filter>
+            </defs>
+            <use href="#alpine-scene" filter="url(#rule-map)"/>
+          </svg>
+          <div class="applied-rule" aria-live="polite"></div>
+          <div class="switch-app" role="group" aria-label="Switch the active app in this preview">
+            <button type="button" data-rule="0.85" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m17 7-3.5 6.5L7 17l3.5-6.5Z"/></svg>Safari
+            </button>
+            <button type="button" data-rule="1.25" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5 17 12l-7 4.5z"/></svg>QuickTime
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="tour" aria-labelledby="tour-title">

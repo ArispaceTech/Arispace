@@ -60,7 +60,7 @@
       <stop stop-color="#8576bd"/><stop offset=".24" stop-color="#494897"/>
       <stop offset=".6" stop-color="#2a306e"/><stop offset="1" stop-color="#11193d"/>
     </linearGradient>
-    <radialGradient id="light" cx=".52" cy="0" r=".56" gradientTransform="scale(1 2.9)">
+    <radialGradient id="light" cx=".52" cy="0" r=".475" gradientTransform="scale(1 3.4)">
       <stop stop-color="#ffbe92"/><stop offset=".39" stop-color="#ff7881" stop-opacity=".89"/>
       <stop offset=".74" stop-color="#d45992" stop-opacity=".4"/><stop offset="1" stop-color="#885cbd" stop-opacity="0"/>
     </radialGradient>

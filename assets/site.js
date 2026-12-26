@@ -21,6 +21,11 @@ topBar.addEventListener("focusout", event => {
   if (!topBar.contains(event.relatedTarget)) setMenu(false);
 });
 
+function fillTrack(input) {
+  const fraction = (Number(input.value) - input.min) / (input.max - input.min);
+  input.style.setProperty("--level", fraction * 100 + "%");
+}
+
 const gamma = document.querySelector("#gamma");
 if (gamma) {
   const valueLabel = document.querySelector("#gamma-value");
@@ -36,7 +41,7 @@ if (gamma) {
     image.style.filter = g === 1 ? "none" : "url(#gamma-map)";
     valueLabel.value = g.toFixed(2);
     gamma.setAttribute("aria-valuetext", g.toFixed(2));
-    gamma.style.setProperty("--level", (g - gamma.min) / (gamma.max - gamma.min) * 100 + "%");
+    fillTrack(gamma);
     presets.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.gamma) === g)));
   }
   gamma.addEventListener("input", () => preview(gamma.value));
@@ -44,6 +49,98 @@ if (gamma) {
   reset.addEventListener("click", () => preview(1));
   preview(gamma.value);
   document.querySelector(".preview").hidden = false;
+}
+
+// These examples affect their own artwork only. They keep their settings when switching rows.
+const features = document.querySelector(".features");
+if (features) {
+  const stage = features.querySelector(".feature-stage");
+  const rows = [...features.querySelectorAll("article")];
+  const buttons = rows.map(row => {
+    const heading = row.querySelector("h2");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.append(...heading.childNodes);
+    heading.append(button);
+    return button;
+  });
+  const examples = buttons.map((button, index) => {
+    const example = document.getElementById(button.closest("h2").id.replace("-title", "-demo"));
+    button.setAttribute("aria-controls", example.id);
+    button.setAttribute("aria-describedby", rows[index].querySelector("p").id);
+    button.addEventListener("click", () => selectFeature(index));
+    return example;
+  });
+
+  function selectFeature(index) {
+    if (buttons[index].getAttribute("aria-pressed") === "true") return;
+    if (!stage.hidden) features.classList.add("switched");
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === index));
+      rows[i].querySelector("p").hidden = i !== index;
+      examples[i].hidden = i !== index;
+    });
+  }
+
+  features.querySelector(".feature-list").addEventListener("keydown", event => {
+    const current = buttons.indexOf(event.target);
+    if (current < 0 || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+    event.preventDefault();
+    const next = (current + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+    selectFeature(next);
+    buttons[next].focus();
+  });
+
+  function bindSlider(slider, update) {
+    function refresh() {
+      const value = Number(slider.value);
+      fillTrack(slider);
+      slider.nextElementSibling.value = value.toFixed(2);
+      update(value);
+    }
+    slider.addEventListener("input", refresh);
+    refresh();
+    return refresh;
+  }
+
+  const plots = stage.querySelectorAll(".channel");
+  const curves = stage.querySelectorAll("#rgb-map feComponentTransfer > *");
+  const resetRGB = stage.querySelector("#clear-rgb");
+  const sliders = [...stage.querySelectorAll(".channel-controls input")];
+  const refreshRGB = sliders.map((slider, index) => bindSlider(slider, value => {
+    const y = x => (150 * (1 - Math.pow(x / 240, 1 / value))).toFixed(2);
+    let path = "M0 150";
+    for (let x = 1; x <= 240; x++) path += "L" + x + " " + y(x);
+    plots[index].querySelector("path").setAttribute("d", path);
+    plots[index].querySelector("circle").setAttribute("cy", y(120));
+    curves[index].setAttribute("exponent", String(1 / value));
+    resetRGB.disabled = sliders.every(input => Number(input.value) === 1);
+  }));
+  resetRGB.addEventListener("click", () => {
+    sliders.forEach((slider, index) => {
+      slider.value = 1;
+      refreshRGB[index]();
+    });
+  });
+
+  const blue = stage.querySelector("#blue-map feFuncB");
+  bindSlider(stage.querySelector("#match-blue"), value => {
+    blue.setAttribute("exponent", String(1 / value));
+  });
+
+  const apps = stage.querySelectorAll("[data-rule]");
+  function switchExample(app) {
+    const gamma = Number(app.dataset.rule);
+    stage.querySelectorAll("#rule-map feComponentTransfer > *").forEach(channel => {
+      channel.setAttribute("exponent", String(1 / gamma));
+    });
+    apps.forEach(button => button.setAttribute("aria-pressed", String(button === app)));
+    stage.querySelector(".applied-rule").textContent = app.textContent.trim() + " · Gamma " + gamma.toFixed(2);
+  }
+  apps.forEach(app => app.addEventListener("click", () => switchExample(app)));
+  switchExample(apps[0]);
+  selectFeature(0);
+  stage.hidden = false;
 }
 
 const views = document.querySelector(".views");
@@ -110,8 +207,12 @@ if (views) {
   viewer.querySelector(".previous").addEventListener("click", () => show(current - 1));
   viewer.querySelector(".next").addEventListener("click", () => show(current + 1));
   viewer.addEventListener("close", () => {
+    if (viewer.open) return;
     detail.replaceChildren();
-    slides[current].querySelector(".enlarge").focus({ preventScroll: true });
+    // The close event can arrive after the user has already focused another control.
+    if (document.activeElement === document.body || viewer.contains(document.activeElement)) {
+      slides[current].querySelector(".enlarge").focus({ preventScroll: true });
+    }
   });
   viewer.addEventListener("click", event => {
     if (event.target === viewer) viewer.close();
