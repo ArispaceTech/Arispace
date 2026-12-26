@@ -14,4 +14,4 @@ For local testing, run `python3 -m http.server 8080 --bind 127.0.0.1` here and o
 
 ## Support
 
-[GitHub Issues](https://github.com/ArispaceTech/Arispace/issues) is available for public feedback. Keep private information and exported settings out of issues. The contact page lists private support options as they become available.
+Email [support@arispace.com.cn](mailto:support@arispace.com.cn) for LumaCurve support and privacy requests. Use [GitHub Issues](https://github.com/ArispaceTech/Arispace/issues) for public feedback. Keep private information and exported settings out of issues.

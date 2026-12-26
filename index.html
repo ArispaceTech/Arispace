@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://arispacetech.github.io/Arispace/assets/lumacurve.png">
   <link rel="icon" type="image/png" href="./assets/lumacurve.png">
-  <link rel="stylesheet" href="./assets/site.css?v=3">
-  <script src="./assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="./assets/site.css?v=4">
+  <script src="./assets/site.js?v=4" defer></script>
 </head>
 <body class="home">
   <a href="#main" class="skip">Skip to content</a>
@@ -531,9 +531,9 @@
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7.1M3 5v6h6"/></svg>Reset
               </button>
             </div>
-            <div class="red"><label for="demo-red">Red</label><input id="demo-red" type="range" min="0.50" max="1.80" step="0.01" value="0.76"><output for="demo-red">0.76</output></div>
-            <div class="green"><label for="demo-green">Green</label><input id="demo-green" type="range" min="0.50" max="1.80" step="0.01" value="1.08"><output for="demo-green">1.08</output></div>
-            <div class="blue"><label for="demo-blue">Blue</label><input id="demo-blue" type="range" min="0.50" max="1.80" step="0.01" value="1.32"><output for="demo-blue">1.32</output></div>
+            <div class="red"><label for="demo-red">Red</label><input id="demo-red" type="range" min="0.50" max="1.80" step="0.01" value="0.76"><output aria-live="off" for="demo-red">0.76</output></div>
+            <div class="green"><label for="demo-green">Green</label><input id="demo-green" type="range" min="0.50" max="1.80" step="0.01" value="1.08"><output aria-live="off" for="demo-green">1.08</output></div>
+            <div class="blue"><label for="demo-blue">Blue</label><input id="demo-blue" type="range" min="0.50" max="1.80" step="0.01" value="1.32"><output aria-live="off" for="demo-blue">1.32</output></div>
           </div>
         </div>
 
@@ -551,7 +551,7 @@
           </div>
           <span>Reference</span>
           <div class="blue">
-            <label for="match-blue">Blue</label><input id="match-blue" type="range" min="0.50" max="1.80" step="0.01" value="0.62"><output for="match-blue">0.62</output>
+            <label for="match-blue">Blue</label><input id="match-blue" type="range" min="0.50" max="1.80" step="0.01" value="0.62"><output aria-live="off" for="match-blue">0.62</output>
           </div>
         </div>
 
@@ -593,7 +593,7 @@
         <div class="shots" aria-live="polite">
           <figure id="display">
             <div class="desktop">
-              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/display.png" alt="Display with gamma at 1.20, red at 0.76, green at 1.08 and blue at 1.32."></span>
+              <span class="window"><img loading="lazy" decoding="async" fetchpriority="low" width="2560" height="1600" src="assets/display.png" alt="Display with gamma at 1.20, red at 0.76, green at 1.08 and blue at 1.32."></span>
               <button class="enlarge" type="button" aria-label="Enlarge Display screenshot" aria-haspopup="dialog" hidden>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
               </button>
@@ -609,7 +609,7 @@
           </figure>
           <figure id="presets">
             <div class="desktop">
-              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/presets.png" alt="The preset library with Evening Reading, Studio, Late Night and Cinema saved."></span>
+              <span class="window"><img loading="lazy" decoding="async" fetchpriority="low" width="2560" height="1600" src="assets/presets.png" alt="The preset library with Evening Reading, Studio, Late Night and Cinema saved."></span>
               <button class="enlarge" type="button" aria-label="Enlarge Presets screenshot" aria-haspopup="dialog" hidden>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
               </button>
@@ -625,7 +625,7 @@
           </figure>
           <figure id="app-rules">
             <div class="desktop">
-              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/app-rules.png" alt="App Rules with separate profiles for Safari, QuickTime Player and Photos."></span>
+              <span class="window"><img loading="lazy" decoding="async" fetchpriority="low" width="2560" height="1600" src="assets/app-rules.png" alt="App Rules with separate profiles for Safari, QuickTime Player and Photos."></span>
               <button class="enlarge" type="button" aria-label="Enlarge App Rules screenshot" aria-haspopup="dialog" hidden>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
               </button>
@@ -641,7 +641,7 @@
           </figure>
           <figure id="calibration">
             <div class="desktop">
-              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/calibration.png" alt="Calibration showing gamma and RGB alongside the reference display’s values."></span>
+              <span class="window"><img loading="lazy" decoding="async" fetchpriority="low" width="2560" height="1600" src="assets/calibration.png" alt="Calibration showing gamma and RGB alongside the reference display’s values."></span>
               <button class="enlarge" type="button" aria-label="Enlarge Calibration screenshot" aria-haspopup="dialog" hidden>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
               </button>
@@ -653,7 +653,7 @@
           </figure>
           <figure id="menu">
             <div class="desktop">
-              <span class="window menu-shot"><img loading="lazy" width="724" height="683" src="assets/menu.png" alt="The menu bar panel with display selection, presets, a Before button and four sliders."></span>
+              <span class="window menu-shot"><img loading="lazy" decoding="async" fetchpriority="low" width="724" height="683" src="assets/menu.png" alt="The menu bar panel with display selection, presets, a Before button and four sliders."></span>
               <button class="enlarge" type="button" aria-label="Enlarge Menu bar screenshot" aria-haspopup="dialog" hidden>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
               </button>
@@ -669,7 +669,7 @@
           </figure>
           <figure id="appearance">
             <div class="desktop">
-              <span class="window"><img loading="lazy" width="2560" height="1600" src="assets/appearance.webp" alt="The Appearance panel with the Aurora background selected."></span>
+              <span class="window"><img loading="lazy" decoding="async" fetchpriority="low" width="2560" height="1600" src="assets/appearance.webp" alt="The Appearance panel with the Aurora background selected."></span>
               <button class="enlarge" type="button" aria-label="Enlarge Appearance screenshot" aria-haspopup="dialog" hidden>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5M20 4l-6 6M9 20H4v-5m0 5 6-6"/></svg>
               </button>
@@ -703,7 +703,7 @@
 
     <section class="download" id="download" aria-labelledby="download-heading">
       <div class="wrap">
-        <img loading="lazy" width="104" height="104" src="assets/lumacurve.png" alt="">
+        <img loading="lazy" decoding="async" fetchpriority="low" width="104" height="104" src="assets/lumacurve.png" alt="">
         <h2 id="download-heading">Download now</h2>
         <p>LumaCurve for Apple silicon Macs running macOS 15.2 or later.</p>
         <!-- Replace this placeholder with the public Mac App Store product link at launch. -->
@@ -724,6 +724,7 @@
   <footer>
     <div class="wrap foot-row">
       <span>© 2026 <a href="https://github.com/ArispaceTech">ArispaceTech</a></span>
+      <a class="footer-email" href="mailto:support@arispace.com.cn">support@arispace.com.cn</a>
       <nav aria-label="Footer"><a href="./support/">Support</a><a href="./privacy/">Privacy Policy</a><a href="./contact/">Contact</a></nav>
     </div>
   </footer>

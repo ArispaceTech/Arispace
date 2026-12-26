@@ -26,6 +26,31 @@ function fillTrack(input) {
   input.style.setProperty("--level", fraction * 100 + "%");
 }
 
+// Match LumaCurve's 320 ms ease-in-out. Nothing runs until a control is used.
+// Each preview can be interrupted without finishing the previous transition.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function smoothValues(draw) {
+  let values, frame;
+  return (target, animate = false) => {
+    if (frame) cancelAnimationFrame(frame);
+    const from = values;
+    if (!animate || document.hidden || reduceMotion.matches || !from || target.every((v, i) => v === from[i])) {
+      values = target;
+      draw(...values);
+      return;
+    }
+    const start = performance.now();
+    function step(now) {
+      const t = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 320));
+      const eased = t * t * (3 - 2 * t);
+      values = t === 1 ? target : from.map((v, i) => v + (target[i] - v) * eased);
+      draw(...values);
+      if (t < 1) frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  };
+}
+
 const gamma = document.querySelector("#gamma");
 if (gamma) {
   const valueLabel = document.querySelector("#gamma-value");
@@ -33,7 +58,7 @@ if (gamma) {
   const channels = document.querySelectorAll("#gamma-map feComponentTransfer > *");
   const presets = document.querySelectorAll("[data-gamma]");
   const reset = document.querySelector("#reset");
-  function preview(value) {
+  const moveSlider = smoothValues(value => {
     gamma.value = value;
     const g = Number(gamma.value);
     // The app uses output = input ^ (1 / gamma), independently for each color.
@@ -42,12 +67,17 @@ if (gamma) {
     valueLabel.value = g.toFixed(2);
     gamma.setAttribute("aria-valuetext", g.toFixed(2));
     fillTrack(gamma);
-    presets.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.gamma) === g)));
+  });
+  function preview(value, animate = false) {
+    moveSlider([value], animate);
+    presets.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.gamma) === value)));
   }
-  gamma.addEventListener("input", () => preview(gamma.value));
-  presets.forEach(button => button.addEventListener("click", () => preview(button.dataset.gamma)));
-  reset.addEventListener("click", () => preview(1));
-  preview(gamma.value);
+  const drag = () => preview(gamma.valueAsNumber);
+  gamma.addEventListener("input", drag);
+  gamma.addEventListener("pointerdown", drag);
+  presets.forEach(button => button.addEventListener("click", () => preview(Number(button.dataset.gamma), true)));
+  reset.addEventListener("click", () => preview(1, true));
+  drag();
   document.querySelector(".preview").hidden = false;
 }
 
@@ -92,15 +122,18 @@ if (features) {
   });
 
   function bindSlider(slider, update) {
-    function refresh() {
-      const value = Number(slider.value);
+    const move = smoothValues(position => {
+      slider.value = position;
+      const value = slider.valueAsNumber;
       fillTrack(slider);
       slider.nextElementSibling.value = value.toFixed(2);
       update(value);
-    }
-    slider.addEventListener("input", refresh);
-    refresh();
-    return refresh;
+    });
+    const drag = () => move([slider.valueAsNumber]);
+    slider.addEventListener("input", drag);
+    slider.addEventListener("pointerdown", drag);
+    drag();
+    return move;
   }
 
   const plots = stage.querySelectorAll(".channel");
@@ -109,18 +142,16 @@ if (features) {
   const sliders = [...stage.querySelectorAll(".channel-controls input")];
   const refreshRGB = sliders.map((slider, index) => bindSlider(slider, value => {
     const y = x => (150 * (1 - Math.pow(x / 240, 1 / value))).toFixed(2);
-    let path = "M0 150";
-    for (let x = 1; x <= 240; x++) path += "L" + x + " " + y(x);
+    // Sample more closely at the steep end of the curve.
+    let path = "M0 150L1 " + y(1);
+    for (let x = 4; x <= 240; x += 4) path += "L" + x + " " + y(x);
     plots[index].querySelector("path").setAttribute("d", path);
     plots[index].querySelector("circle").setAttribute("cy", y(120));
     curves[index].setAttribute("exponent", String(1 / value));
     resetRGB.disabled = sliders.every(input => Number(input.value) === 1);
   }));
   resetRGB.addEventListener("click", () => {
-    sliders.forEach((slider, index) => {
-      slider.value = 1;
-      refreshRGB[index]();
-    });
+    refreshRGB.forEach(move => move([1], true));
   });
 
   const blue = stage.querySelector("#blue-map feFuncB");
@@ -129,15 +160,17 @@ if (features) {
   });
 
   const apps = stage.querySelectorAll("[data-rule]");
-  function switchExample(app) {
+  const ruleChannels = stage.querySelectorAll("#rule-map feComponentTransfer > *");
+  const applyRule = smoothValues(gamma => {
+    ruleChannels.forEach(channel => channel.setAttribute("exponent", String(1 / gamma)));
+  });
+  function switchExample(app, animate = false) {
     const gamma = Number(app.dataset.rule);
-    stage.querySelectorAll("#rule-map feComponentTransfer > *").forEach(channel => {
-      channel.setAttribute("exponent", String(1 / gamma));
-    });
+    applyRule([gamma], animate);
     apps.forEach(button => button.setAttribute("aria-pressed", String(button === app)));
     stage.querySelector(".applied-rule").textContent = app.textContent.trim() + " · Gamma " + gamma.toFixed(2);
   }
-  apps.forEach(app => app.addEventListener("click", () => switchExample(app)));
+  apps.forEach(app => app.addEventListener("click", () => switchExample(app, true)));
   switchExample(apps[0]);
   selectFeature(0);
   stage.hidden = false;
@@ -157,15 +190,19 @@ if (views) {
 
   // Each example uses the app's master gamma multiplied by the three RGB values.
   // This filter is separate from the homepage slider and applies only to the sample desktop.
-  function compare(slide, choice) {
+  const tint = smoothValues((...levels) => {
+    curves.forEach((curve, i) => curve.setAttribute("exponent", String(1 / levels[i])));
+  });
+  function compare(slide, choice, animate = false) {
     const [master, ...channels] = choice.dataset.levels.split(" ").map(Number);
-    curves.forEach((curve, i) => curve.setAttribute("exponent", String(1 / (master * channels[i]))));
+    tint(channels.map(value => value * master), animate);
     slide.querySelectorAll("[data-levels]").forEach(option => {
       option.setAttribute("aria-pressed", String(option === choice));
     });
   }
 
   function show(index) {
+    if (index !== current) views.classList.add("switched");
     current = (index + tiles.length) % tiles.length;
     tiles.forEach((button, i) => {
       button.setAttribute("aria-pressed", String(i === current));
@@ -179,19 +216,38 @@ if (views) {
     if (viewer.open) detail.replaceChildren(slide.querySelector(".window").cloneNode(true));
   }
 
+  // The thumbnails reuse the original screenshots. Wait until the gallery
+  // approaches the viewport before asking the browser to load all six.
+  function loadThumbnails() {
+    views.classList.remove("deferred");
+    tiles.forEach((tile, i) => {
+      const thumb = slides[i].querySelector(".window").cloneNode(true);
+      thumb.setAttribute("aria-hidden", "true");
+      thumb.querySelector("img").alt = "";
+      tile.append(thumb);
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    views.classList.add("deferred");
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      loadThumbnails();
+    }, { rootMargin: "120px 0px" });
+    observer.observe(views.closest(".tour"));
+  } else {
+    loadThumbnails();
+  }
+
   tiles.forEach((tile, i) => {
     const slide = slides[i];
-    const thumb = slide.querySelector(".window").cloneNode(true);
-    thumb.setAttribute("aria-hidden", "true");
-    thumb.querySelector("img").alt = "";
-    tile.append(thumb);
     tile.addEventListener("click", () => show(i));
     const options = slide.querySelector(".compare");
     if (options) {
       slide.classList.add("adjustable");
       options.hidden = false;
       options.querySelectorAll("button").forEach(option => {
-        option.addEventListener("click", () => compare(slide, option));
+        option.addEventListener("click", () => compare(slide, option, true));
       });
     }
     const expand = slide.querySelector(".enlarge");
