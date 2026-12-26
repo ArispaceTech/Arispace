@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · LumaCurve</title>
+  <meta name="description" content="Get help with LumaCurve for Mac. Learn how to restore a display, adjust RGB, use App Rules, match monitors or contact ArispaceTech.">
+  <meta name="theme-color" content="#5652c8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="Support · LumaCurve">
+  <meta property="og:description" content="Get help with LumaCurve for Mac. Learn how to restore a display, adjust RGB, use App Rules, match monitors or contact ArispaceTech.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://arispacetech.github.io/Arispace/assets/lumacurve.png">
+  <link rel="icon" type="image/png" href="../assets/lumacurve.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body class="interior">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap head-row">
+      <a class="brand" href="../"><img src="../assets/lumacurve.png" width="46" height="46" alt="">LumaCurve</a>
+      <button class="menu-toggle" hidden aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="../">Overview</a>
+        <a href="../support/" aria-current="page">Support</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../contact/" class="contact-link"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="2.4" y="4.4" width="19.2" height="15.2" rx="3"/><path d="m3 6 7.5 6a2.4 2.4 0 0 0 3 0L21 6"/></svg>Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap inner">
+      <div class="page-intro">
+        <p class="kicker">LumaCurve for Mac</p>
+        <h1>Support</h1>
+        <p>Find an answer or <a href="../contact/">contact ArispaceTech</a>.</p>
+        <div class="search-box" hidden>
+          <svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
+          <input id="search" type="search" placeholder="Search questions and answers" aria-label="Search questions and answers" autocomplete="off">
+          <span aria-live="polite" id="matches"></span>
+        </div>
+      </div>
+      <div class="columns help">
+        <div>
+          <section class="questions">
+            <h2>Getting started</h2>
+            <details>
+              <summary>Which Macs can run LumaCurve?</summary>
+              <p>LumaCurve is designed for Apple silicon Macs running macOS 15.2 or later. All features are free. The Mac App Store release date is TBA.</p>
+            </details>
+            <details>
+              <summary>How do I adjust gamma or enter an exact value?</summary>
+              <p>Select your display in the upper-right corner and check that LumaCurve is <strong>Enabled</strong>. Pick a preset, drag the slider or move the curve up to brighten midtones and down to darken them.</p>
+              <p>Click the number beside the bright sun to type a value. Press Return to apply or Escape to cancel. Values outside 0.50–1.80 snap to the nearest limit. Enable <strong>Precision Mode</strong> in Settings or Calibration for steps of 0.001. Some displays round small adjustments.</p>
+            </details>
+            <details>
+              <summary>How do I fix a red, green or blue tint?</summary>
+              <p>Expand <strong>RGB Channels</strong> in Display. Adjust one color at a time. Each value multiplies the main gamma. For example, reducing blue relative to red and green warms midtones.</p>
+              <p>The built-in presets change only gamma. If a tint remains after choosing Default, click <strong>Reset All</strong> to put all four sliders back at 1.00 on the selected display.</p>
+            </details>
+            <details>
+              <summary>Can I compare the original image with my changes?</summary>
+              <p>Click <strong>Before</strong> to see the selected display’s original output. Choose <strong>After</strong> to return immediately or wait five seconds. Turn off Before and After in Settings to hide these controls.</p>
+            </details>
+          </section>
+          <section class="questions">
+            <h2>Displays & App Rules</h2>
+            <details>
+              <summary>How do I match two monitors?</summary>
+              <p>Use <strong>Calibration → Identify Displays</strong>. Choose a reference, then select a different screen in the upper-right menu. Start with <strong>Copy Reference Values</strong> and click <strong>Show Patterns</strong> to compare grayscale ramps and color patches. Adjust the second screen by eye.</p>
+              <p>The charts are movable. Close one to dismiss them all. Different panels may still look different at identical settings. Mirrored displays can appear as one screen.</p>
+            </details>
+            <details>
+              <summary>Why does an App Rule change my entire display?</summary>
+              <p>App Rules change the whole selected screen while a particular app is in front. Other windows on that screen change too. Switching away restores the display’s default settings or activates another matching rule.</p>
+            </details>
+            <details>
+              <summary>How do I preview an App Rule before saving?</summary>
+              <p>Open the target app first. Choose <strong>App Rules → Add Rule</strong> and select the app. With adjustments enabled, the sliders preview your changes while LumaCurve or the target app is in front. <strong>Cancel</strong> discards your edits. <strong>Save Rule</strong> keeps them.</p>
+            </details>
+          </section>
+          <section class="questions">
+            <h2>Presets & settings</h2>
+            <details>
+              <summary>Can I save a preset or move it to another Mac?</summary>
+              <p>Choose <strong>Presets → Save Preset</strong>. This saves gamma and all three RGB values. Export from Presets to share just the named presets. On the other Mac, use <strong>Settings → Import</strong>. Preset imports merge with your library.</p>
+            </details>
+            <details>
+              <summary>How do I back up everything?</summary>
+              <p>Use <strong>Settings → Export → All Settings and Presets</strong>. Keep this file private. It includes display identifiers and the apps you chose for rules. Importing a full backup asks for confirmation before replacing settings. Profiles apply to matching displays.</p>
+              <p>Imports accept JSON files up to 2 MB. Login registration, unsaved previews and recovery records stay on the original Mac.</p>
+            </details>
+            <details>
+              <summary>Why is LumaCurve still running after I close the window?</summary>
+              <p>Closing the window keeps the app running in the menu bar by default. Click the sun or pause icon to adjust settings, reopen the window or quit. With LumaCurve active, press <kbd>⇧⌘G</kbd> for menu bar controls.</p>
+              <p>To quit when the window closes, turn off <strong>Settings → Run in Background</strong>. Quitting attempts to restore the original display output.</p>
+            </details>
+            <details>
+              <summary>How do I set up login, shortcuts or animations?</summary>
+              <p>Turn on <strong>Launch at Login</strong> in Settings. If prompted, approve LumaCurve in Login Items. Keep the installed app in Applications.</p>
+              <p>Enable <strong>Global Shortcuts</strong> and choose Customize. If a key combination conflicts with another app, choose a different one. For instant slider adjustments, turn off <strong>Animations</strong>. LumaCurve also respects macOS Reduce Motion.</p>
+            </details>
+          </section>
+          <section class="questions">
+            <h2>Troubleshooting</h2>
+            <details>
+              <summary>Why does the screen look unchanged?</summary>
+              <p>Check the selected display and confirm the switch reads <strong>Enabled</strong>. Try the Lift preset with other color utilities paused. Check the physical screen since screenshots may omit output changes. HDR, color profiles and display hardware can all affect the result.</p>
+            </details>
+            <details>
+              <summary>How do I restore the original display?</summary>
+              <p>Switch LumaCurve to <strong>Disabled</strong> in the sidebar or menu bar. This restores the display while keeping your settings. If restoration fails, close other color utilities and choose <strong>Try Again</strong>. Quit Anyway may leave an adjustment active.</p>
+              <p>To delete all saved settings, presets and rules, choose <strong>Settings → Reset All Settings</strong>. Exported files remain on disk.</p>
+            </details>
+            <details>
+              <summary>What if the app quit unexpectedly?</summary>
+              <p>Reconnect any disconnected screen, reopen LumaCurve and switch it to <strong>Disabled</strong>. The app can recover the original calibration when the display and recorded output still match. If colors still look wrong, check <strong>System Settings → Displays</strong> and <a href="../contact/">contact support</a>.</p>
+            </details>
+          </section>
+          <p id="no-results" hidden>No matching answers. Try a shorter search or <a href="../contact/">get in touch</a>.</p>
+        </div>
+        <aside>
+          <svg class="icon chat" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M21.5 11.5a9.5 8.5 0 0 1-9.5 8.4 11 11 0 0 1-4.3-.85L2.5 21l1.6-4.9a8 8 0 0 1-1.6-4.6 9.5 8.5 0 0 1 19 0z"/><path d="M7.8 11.5h.05m4.12 0h.05m4.12 0h.05" stroke-width="2.2"/></svg>
+          <h2>Still need help?</h2>
+          <p>Share a non-sensitive question or bug report with ArispaceTech. GitHub issues are public.</p>
+          <a class="text-link" href="https://github.com/ArispaceTech/Arispace/issues/new?title=LumaCurve%20%E2%80%94%20">Open an issue <svg class="icon arrow-up-right" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <p>Support email · TBA</p>
+          <a class="text-link" href="../contact/">Contact options <svg class="icon arrow-right" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot-row">
+      <span>© 2026 <a href="https://github.com/ArispaceTech">ArispaceTech</a></span>
+      <nav aria-label="Footer"><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a><a href="../contact/">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

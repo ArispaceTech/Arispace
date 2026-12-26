@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LumaCurve — Gamma and RGB control for Mac</title>
+  <meta name="description" content="A free gamma and RGB utility for Apple silicon Macs. Try a gamma preview, match displays and switch settings with App Rules.">
+  <meta name="theme-color" content="#0a1337">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="LumaCurve — Gamma and RGB control for Mac">
+  <meta property="og:description" content="A free gamma and RGB utility for Apple silicon Macs. Try a gamma preview, match displays and switch settings with App Rules.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://arispacetech.github.io/Arispace/assets/lumacurve.png">
+  <link rel="icon" type="image/png" href="./assets/lumacurve.png">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body class="home">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap head-row">
+      <a class="brand" href="./"><img src="./assets/lumacurve.png" width="46" height="46" alt="">LumaCurve</a>
+      <button class="menu-toggle" hidden aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="./" aria-current="page">Overview</a>
+        <a href="./support/">Support</a>
+        <a href="./privacy/">Privacy</a>
+        <a href="./contact/" class="contact-link"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="2.4" y="4.4" width="19.2" height="15.2" rx="3"/><path d="m3 6 7.5 6a2.4 2.4 0 0 0 3 0L21 6"/></svg>Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <svg class="filter-def" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="gamma-map" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="gamma" amplitude="1" exponent="1" offset="0"/>
+              <feFuncG type="gamma" amplitude="1" exponent="1" offset="0"/>
+              <feFuncB type="gamma" amplitude="1" exponent="1" offset="0"/>
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <img class="landscape" src="assets/alpenglow.webp" alt="" fetchpriority="high">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <h1 id="headline">Your display,<br><span>fine-tuned.</span></h1>
+          <p>Adjust gamma and RGB on your Mac. Save a look for each display and switch settings automatically as you move between apps.</p>
+          <div class="hero-links">
+            <a class="button" href="#features">Explore features <svg class="icon arrow-down" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a class="text-link" href="support/">Get support <svg class="icon arrow-right" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <div class="compat"><svg class="icon mac" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 16 1.8 19c-.2.5.1 1 .7 1h19c.6 0 .9-.5.7-1L20 16z"/></svg> Free for Apple silicon Macs <span>·</span> macOS 15.2+</div>
+        </div>
+        <div class="preview" hidden>
+          <div class="preview-bar">
+            <label for="gamma"><svg class="icon contrast" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="M12 2.5a9.5 9.5 0 0 0 0 19z"/></svg> Gamma preview</label>
+            <output for="gamma" id="gamma-value" aria-live="off">1.00</output>
+            <button type="button" id="reset" aria-label="Reset preview" title="Reset preview"><svg class="icon reset" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M3 11a9 9 0 1 1 2.7 7.1M3 5v6h6"/></svg></button>
+          </div>
+          <div class="range">
+            <svg class="icon sun-small" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.2"/><path stroke-width="2.3" d="M12 2.6v.1M12 21.3v.1M2.6 12h.1m18.6 0h.1M5.35 5.35l.1.1m13.1 13.1.1.1M5.35 18.65l.1-.1m13.1-13.1.1-.1"/></svg>
+            <input type="range" id="gamma" min="0.5" max="1.8" value="1" step="0.01" aria-describedby="preview-hint">
+            <svg class="icon sun-large" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="5"/><path d="M12 1v2.4M12 20.6V23M1 12h2.4m17.2 0H23M4.2 4.2l1.7 1.7m12.2 12.2 1.7 1.7M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+          </div>
+          <div class="presets" role="group" aria-label="Preview presets">
+            <button type="button" aria-pressed="false" data-gamma="0.70">Night</button>
+            <button type="button" aria-pressed="false" data-gamma="0.85">Dim</button>
+            <button type="button" aria-pressed="true" data-gamma="1.00">Default</button>
+            <button type="button" aria-pressed="false" data-gamma="1.20">Lift</button>
+            <button type="button" aria-pressed="false" data-gamma="1.45">Bright</button>
+          </div>
+          <p id="preview-hint">Try a preset or drag the slider to change this photo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap features" id="features" aria-label="Features">
+      <article>
+        <svg class="icon sliders" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M3 5h9m4 0h5M3 12h3m4 0h11M3 19h11m4 0h3"/><circle cx="14" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="19" r="2"/></svg>
+        <h2>Gamma &amp; RGB</h2>
+        <p>Lift shadows or soften a color cast. Adjust each channel in steps as small as 0.001 on supported displays.</p>
+      </article>
+      <article>
+        <svg class="icon screens" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="1.4" y="3.25" width="16" height="11.5" rx="1.85"/><path d="M9 15v3.4m-4 0h6M18 10h2.8a1.8 1.8 0 0 1 1.8 1.8v7.4a1.8 1.8 0 0 1-1.8 1.8H16a1.8 1.8 0 0 1-1.8-1.8v-4"/></svg>
+        <h2>Display matching</h2>
+        <p>Compare the same test pattern across screens and use one display as your reference.</p>
+      </article>
+      <article>
+        <svg class="icon apps" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="2.5" y="2.5" width="7.5" height="7.5" rx="2"/><rect x="14" y="2.5" width="7.5" height="7.5" rx="2"/><rect x="2.5" y="14" width="7.5" height="7.5" rx="2"/><path d="M14 17.75h7.5m-3.75-3.75v7.5"/></svg>
+        <h2>App Rules</h2>
+        <p>Give your video player a different look. The selected screen switches back when you leave the app.</p>
+      </article>
+    </section>
+
+    <section class="tour" aria-labelledby="tour-title">
+      <div class="wrap">
+        <h2 id="tour-title">Inside LumaCurve</h2>
+        <div class="views" role="group" aria-label="Choose an app screenshot" hidden>
+          <button type="button" aria-pressed="true" data-view="display">Display</button>
+          <button type="button" aria-pressed="false" data-view="presets">Presets</button>
+          <button type="button" aria-pressed="false" data-view="app-rules">App Rules</button>
+          <button type="button" aria-pressed="false" data-view="calibration">Calibration</button>
+        </div>
+        <div class="shots" aria-live="polite">
+          <figure id="display">
+            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/display.png" alt="The Display panel with a tone curve, presets, and separate gamma, red, green and blue controls."></div>
+            <figcaption>Drag the curve to change midtones, or click a value to type it in.</figcaption>
+          </figure>
+          <figure id="presets">
+            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/presets.png" alt="The Presets panel containing saved combinations of gamma and RGB values."></div>
+            <figcaption>Save a set of four values and apply it from the menu bar.</figcaption>
+          </figure>
+          <figure id="app-rules">
+            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/app-rules.png" alt="The App Rules panel for the selected display."></div>
+            <figcaption>Preview a rule for a running app before saving it. Rules affect the whole selected display.</figcaption>
+          </figure>
+          <figure id="calibration">
+            <div class="window"><img loading="lazy" width="2560" height="1600" src="assets/calibration.png" alt="The Calibration panel with reference and display matching controls."></div>
+            <figcaption>Compare displays side by side and check the original output with Before and After.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap privacy-brief" aria-label="Privacy">
+      <svg class="icon shield" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M12 2 3.8 5v6c0 5.2 3.4 8.7 8.2 11 4.8-2.3 8.2-5.8 8.2-11V5z"/><path d="m8.5 11.6 2.4 2.5 4.8-5"/></svg>
+      <div><h2>Your settings stay on your Mac.</h2><p>LumaCurve works without an account and sends no usage analytics.</p></div>
+      <a class="text-link" href="privacy/">Privacy policy <svg class="icon arrow-right" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot-row">
+      <span>© 2026 <a href="https://github.com/ArispaceTech">ArispaceTech</a></span>
+      <nav aria-label="Footer"><a href="./support/">Support</a><a href="./privacy/">Privacy Policy</a><a href="./contact/">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
